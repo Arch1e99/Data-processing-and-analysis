@@ -1,14 +1,14 @@
 import pandas as pd
 import numpy as np
 
-# ZAD 1
+print("\n ZAD 1 ")
 dates = pd.date_range(start='2020-03-01', end='2020-03-05')
 df1 = pd.DataFrame(np.random.randn(5, 3), index=dates, columns=['A', 'B', 'C'])
 df1.index.name = 'data'
 print(df1)
 print(df1.dtypes)
 
-# ZAD 2
+print("\n ZAD 2 ")
 df2 = pd.DataFrame(np.random.randn(20, 3), columns=['A', 'B', 'C'])
 df2.index.name = 'id'
 print(df2.head(3))
@@ -18,41 +18,41 @@ print(df2.columns.tolist())
 print(df2.values)
 print(df2.sample(5))
 
-# ZAD 3
+print("\n ZAD 3 ")
 print(df2['A'])
 print(df2[['A', 'B']])
 print(df2[['A', 'B']].values)
 
-# ZAD 4
+print("\n ZAD 4 ")
 print(df2.iloc[:3, :2])
 print(df2.iloc[5])
 print(df2.iloc[[0, 5, 6, 7], [1, 2]])
 
-# ZAD 5
+print("\n ZAD 5 ")
 print(df2.describe())
 print(df2 > 0)
 df_gt_zero = df2[df2 > 0]
 print(df_gt_zero)
 print(df2['A'][df2['A'] > 0])
 
-# ZAD 6
+print("\n ZAD 6 ")
 print(df2.mean())
 print(df2.mean(axis=1))
 
-# ZAD 7
+print("\n ZAD 7 ")
 df_concat_1 = pd.DataFrame(np.random.randn(5, 3), columns=['A', 'B', 'C'])
 df_concat_2 = pd.DataFrame(np.random.randn(5, 3), columns=['A', 'B', 'C'])
 df_concatenated = pd.concat([df_concat_1, df_concat_2])
 print(df_concatenated)
 print(df_concatenated.T)
 
-# ZAD 8
+print("\n ZAD 8 ")
 df_sorted_index = df1.sort_index(ascending=False)
 print(df_sorted_index)
 df_sorted_values = df1.sort_values(by='B', ascending=True)
 print(df_sorted_values)
 
-# ZAD 9
+print("\n ZAD 9 ")
 data = {
     'Day': ['Mon', 'Mon', 'Tue', 'Tue'],
     'Fruit': ['Apple', 'Banana', 'Apple', 'Banana'],
@@ -62,7 +62,7 @@ df_sales = pd.DataFrame(data)
 print(df_sales.groupby('Day')['Sales'].sum())
 print(df_sales.groupby(['Day', 'Fruit'])['Sales'].sum())
 
-# ZAD 10
+print("\n ZAD 10 ")
 df_mod = df_sorted_values.copy()
 df_mod['B'] = 1
 print(df_mod)
@@ -71,13 +71,14 @@ print(df_mod)
 df_mod[df_mod < 0] = 0
 print(df_mod)
 
-# ZAD 11
+# ZADANIA PODSUMOWUJACE 
+print("\n ZAD 11 ")
 df_100 = pd.DataFrame(np.random.randn(100, 4), columns=['A', 'B', 'C', 'D'])
 filtered_df = df_100[(df_100['A'] > 0) & (df_100['B'] < 0)]
 print(filtered_df)
 print(filtered_df.mean())
 
-# ZAD 12
+print("\n ZAD 12 ")
 products = pd.DataFrame({
     'ProductID': [1, 2, 3, 4],
     'Name': ['Klawiatura', 'Myszka', 'Monitor', 'Słuchawki']
@@ -90,7 +91,7 @@ print(pd.merge(products, sales, on='ProductID', how='inner'))
 print(pd.merge(products, sales, on='ProductID', how='left'))
 print(pd.merge(products, sales, on='ProductID', how='right'))
 
-# ZAD 13
+print("\n ZAD 13 ")
 pivot_data = pd.DataFrame({
     'Day': ['Mon', 'Mon', 'Tue', 'Tue', 'Wed', 'Mon'],
     'Product': ['A', 'B', 'A', 'B', 'A', 'A'],
@@ -101,7 +102,7 @@ print(pivot_sum)
 pivot_mean = pd.pivot_table(pivot_data, values='Sales', index='Product', columns='Day', aggfunc='mean')
 print(pivot_mean)
 
-# ZAD 14
+print("\n ZAD 14 ")
 df_idx = pd.DataFrame({
     'Kol1': [10, 20, 30],
     'Kol2': [40, 50, 60]
@@ -114,7 +115,7 @@ print(df_idx_set)
 df_idx_reset = df_idx_set.reset_index()
 print(df_idx_reset)
 
-# ZAD 15
+print("\n ZAD 15 ")
 df_trans = pd.DataFrame(np.random.randint(1, 100, size=(5, 3)), columns=['A', 'B', 'C'])
 df_trans['A_plus_B'] = df_trans['A'] + df_trans['B']
 df_trans['Mean_ABC'] = df_trans[['A', 'B', 'C']].mean(axis=1)
