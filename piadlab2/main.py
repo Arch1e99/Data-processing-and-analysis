@@ -70,8 +70,19 @@ df_mod.iloc[1, 2] = 10
 print(df_mod)
 df_mod[df_mod < 0] = 0
 print(df_mod)
+# df['B'] = 1
+# efekt: przypisuje wartosc 1 do calej kolumny B
+# zmodyfikowane elementy: wszystkie wiersze w kolumnie B
 
-# ZADANIA PODSUMOWUJACE 
+# df.iloc[1,2] = 10
+# efekt: zmienia wartosc konkretnej komorki na 10
+# zmodyfikowane elementy: pojedyncza komorka znajdujaca sie w drugim wierszu (indeks 1) i trzeciej kolumnie (indeks 2)
+
+# df[df < 0] = -df
+# efekt: zamienia wszystkie wartosci ujemne na dodatnie (oblicza wartosc bezwzgledną)
+# zmodyfikowane elementy: wszystkie komorki w calej tabeli, ktore zawieraly wartosci mniejsze od zera
+
+# ZADANIA PODSUMOWUJACE
 print("\n ZAD 11 ")
 df_100 = pd.DataFrame(np.random.randn(100, 4), columns=['A', 'B', 'C', 'D'])
 filtered_df = df_100[(df_100['A'] > 0) & (df_100['B'] < 0)]
