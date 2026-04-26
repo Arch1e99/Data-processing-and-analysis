@@ -70,17 +70,6 @@ df_mod.iloc[1, 2] = 10
 print(df_mod)
 df_mod[df_mod < 0] = 0
 print(df_mod)
-# df['B'] = 1
-# efekt: przypisuje wartosc 1 do calej kolumny B
-# zmodyfikowane elementy: wszystkie wiersze w kolumnie B
-
-# df.iloc[1,2] = 10
-# efekt: zmienia wartosc konkretnej komorki na 10
-# zmodyfikowane elementy: pojedyncza komorka znajdujaca sie w drugim wierszu (indeks 1) i trzeciej kolumnie (indeks 2)
-
-# df[df < 0] = -df
-# efekt: zamienia wszystkie wartosci ujemne na dodatnie (oblicza wartosc bezwzgledną)
-# zmodyfikowane elementy: wszystkie komorki w calej tabeli, ktore zawieraly wartosci mniejsze od zera
 
 # ZADANIA PODSUMOWUJACE
 print("\n ZAD 11 ")
@@ -112,26 +101,3 @@ pivot_sum = pd.pivot_table(pivot_data, values='Sales', index='Product', columns=
 print(pivot_sum)
 pivot_mean = pd.pivot_table(pivot_data, values='Sales', index='Product', columns='Day', aggfunc='mean')
 print(pivot_mean)
-
-print("\n ZAD 14 ")
-df_idx = pd.DataFrame({
-    'Kol1': [10, 20, 30],
-    'Kol2': [40, 50, 60]
-}, index=[101, 102, 103])
-df_idx.index.name = 'id'
-df_idx.index.name = 'nowe_id'
-print(df_idx)
-df_idx_set = df_idx.set_index('Kol1')
-print(df_idx_set)
-df_idx_reset = df_idx_set.reset_index()
-print(df_idx_reset)
-
-print("\n ZAD 15 ")
-df_trans = pd.DataFrame(np.random.randint(1, 100, size=(5, 3)), columns=['A', 'B', 'C'])
-df_trans['A_plus_B'] = df_trans['A'] + df_trans['B']
-df_trans['Mean_ABC'] = df_trans[['A', 'B', 'C']].mean(axis=1)
-df_normalized = df_trans[['A', 'B', 'C']].copy()
-df_normalized = (df_normalized - df_normalized.mean()) / df_normalized.std()
-df_normalized.columns = ['A_norm', 'B_norm', 'C_norm']
-df_trans = pd.concat([df_trans, df_normalized], axis=1)
-print(df_trans)
